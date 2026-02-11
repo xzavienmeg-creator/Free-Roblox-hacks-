@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading Reward...</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: red;
+    font-family: monospace;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#loading {
+    font-size: 30px;
+    color: white;
+}
+
+#warning {
+    display: none;
+    font-size: 40px;
+    animation: flicker 0.1s infinite;
+}
+
+#gotcha {
+    display: none;
+    font-size: 80px;
+    animation: glitch 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+@keyframes glitch {
+    0% { transform: translate(5px, -5px); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(-8px, 0); }
+    75% { transform: translate(8px, 5px); }
+    100% { transform: translate(0, -5px); }
+}
+
+.scanlines {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events: none;
+}
+
+#crack {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/7QZ7Z8F.png') center/cover no-repeat;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#face {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/1Xq9BiK.png') center/contain no-repeat;
+    background-color: black;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div id="loading">Loading Reward... 0%</div>
+<div id="warning">⚠ SYSTEM BREACH DETECTED ⚠</div>
+<div id="gotcha">G̷O̸T̴C̷H̴A̸</div>
+<div class="scanlines"></div>
+<div id="crack"></div>
+<div id="face"></div>
+
+<audio id="scream" src="https://www.myinstants.com/media/sounds/movie_1.mp3"></audio>
+
+<script>
+let percent = 0;
+const loading = document.getElementById("loading");
+const warning = document.getElementById("warning");
+const gotcha = document.getElementById("gotcha");
+const crack = document.getElementById("crack");
+const face = document.getElementById("face");
+const scream = document.getElementById("scream");
+
+const interval = setInterval(() => {
+    percent += Math.floor(Math.random() * 15) + 5;
+    if (percent >= 100) {
+        percent = 100;
+        clearInterval(interval);
+
+        loading.style.display = "none";
+        warning.style.display = "block";
+
+        setTimeout(() => {
+            // Flash white
+            document.body.style.background = "white";
+            setTimeout(() => {
+                document.body.style.background = "black";
+
+                // Show cracked screen
+                crack.style.opacity = 1;
+
+                // Flash creepy face
+                face.style.display = "block";
+                scream.play();
+
+                setTimeout(() => {
+                    face.style.display = "none";
+                    warning.style.display = "none";
+                    gotcha.style.display = "block";
+                }, 1000);
+
+            }, 200);
+        }, 1500);
+    }
+    loading.textContent = "Loading Reward... " + percent + "%";
+}, 300);
+</script>
+
+</body>
+</html>
